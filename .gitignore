@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.env.*
+!.env.example
+!.env.oauth21
+*.env
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Development / Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.idea/
+.DS_Store
+.python-version
+
+# Secrets and Configs
+config.json
+client_secret.json
+credentials.json
+token.json
+*.pem
+*.key
+
+# Databases
+*.db
+*.sqlite3
+
+# Node / Build
+node_modules/
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Large binary files
+*.weights
+*.bin
+*.h5
+*.onnx
+*.pt
+*.tar
+*.tar.gz
+
+# Videos and large media
+*.mp4
+*.avi
+*.mov
+
+# Large model artifact (exceeds GitHub 100MB limit)
+/mcp_servers/merlin_cv_mcp/models/yolov3.weights
+
+# Downloaded media/artifacts from internetarchive MCP
+/mcp_servers/percival-internetarchive-mcp/downloads/

@@ -1,0 +1,78 @@
+{
+  "schema_version": "2.0",
+  "provider": "venice.ai",
+  "catalog_version": "2026-04-01",
+  "category": "vision_models",
+  "strategy": "nanobot_minimal_routing",
+  "description": "Ultra-optimized core vision models for automated agent routing.",
+  "vision_models": [
+    {
+      "id": "openai-gpt-4o-mini-2024-07-18",
+      "name": "GPT-4o Mini",
+      "developer": "OpenAI",
+      "description": "Lightweight, highly cost-effective multimodal model for standard daily operations.",
+      "capabilities": {
+        "text_input": true,
+        "vision_input": true,
+        "privacy_tier": "standard"
+      },
+      "cost_estimation": "low",
+      "recommended_use_cases": [
+        "default_vision_task",
+        "general_image_captioning",
+        "web_scraping_vision",
+        "simple_object_recognition"
+      ],
+      "avoid_use_cases": [
+        "dense_ocr_documents",
+        "complex_math_charts",
+        "sensitive_user_data"
+      ]
+    },
+    {
+      "id": "qwen3-vl-235b-a22b",
+      "name": "Qwen 3 VL 235B",
+      "developer": "Alibaba Cloud",
+      "description": "Large-scale vision-language model for high-resolution understanding and dense data extraction.",
+      "capabilities": {
+        "text_input": true,
+        "vision_input": true,
+        "privacy_tier": "standard"
+      },
+      "cost_estimation": "moderate",
+      "recommended_use_cases": [
+        "complex_chart_analysis",
+        "dense_ocr_extraction",
+        "high_res_visual_reasoning",
+        "fallback_when_default_fails"
+      ],
+      "avoid_use_cases": [
+        "simple_image_captioning",
+        "budget_constrained_tasks",
+        "sensitive_user_data"
+      ]
+    },
+    {
+      "id": "e2ee-qwen3-vl-30b-a3b-p",
+      "name": "Qwen 3 VL 30B (E2EE)",
+      "developer": "Alibaba Cloud",
+      "description": "End-to-end encrypted vision-language model optimized for private visual reasoning.",
+      "capabilities": {
+        "text_input": true,
+        "vision_input": true,
+        "privacy_tier": "e2ee"
+      },
+      "cost_estimation": "low",
+      "recommended_use_cases": [
+        "private_document_analysis",
+        "pii_data_extraction",
+        "secure_medical_or_financial_images",
+        "strict_privacy_requirements"
+      ],
+      "avoid_use_cases": [
+        "public_web_scraping",
+        "general_non_sensitive_tasks"
+      ]
+    }
+  ]
+}

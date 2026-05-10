@@ -1,0 +1,267 @@
+{
+  "schema_version": "3.0",
+  "provider": "venice.ai",
+  "catalog_version": "2026-03-30",
+  "strategy": "nanobot_optimized_core",
+  "default_task_type": "text_to_image",
+  "supported_task_types": [
+    "text_to_image",
+    "image_edit",
+    "upscaling",
+    "background_removal"
+  ],
+  "image_models": [
+    {
+      "id": "z-image-turbo",
+      "name": "Z-Image Turbo",
+      "description": "Built for near-instant generation, ideal for real-time applications.",
+      "task_types": ["text_to_image"],
+      "status": "active",
+      "pricing": { "currency": "USD", "per_image": 0.01, "per_edit": null },
+      "quality_tier": "entry",
+      "speed_tier": "fast",
+      "recommended_use_cases": [
+        "ultra_fast_drafts",
+        "real_time_prototyping",
+        "low_cost_bulk_generation"
+      ],
+      "avoid_use_cases": [
+        "high_fidelity_production",
+        "complex_prompt_adherence"
+      ],
+      "recommended_api_params": { "cfg_scale": 1.0, "steps": 4, "aspect_ratio": "1:1", "format": "webp" }
+    },
+    {
+      "id": "flux-2-pro",
+      "name": "Flux 2 Pro",
+      "description": "Professional-grade model with superior prompt adherence and realistic details.",
+      "task_types": ["text_to_image"],
+      "status": "active",
+      "pricing": { "currency": "USD", "per_image": 0.04, "per_edit": null },
+      "quality_tier": "standard",
+      "speed_tier": "balanced",
+      "recommended_use_cases": [
+        "standard_daily_generation",
+        "balanced_cost_quality",
+        "general_photorealism_and_illustration"
+      ],
+      "avoid_use_cases": [
+        "vector_logo_design",
+        "ultra_high_res_4k"
+      ],
+      "recommended_api_params": { "cfg_scale": 1.0, "steps": 25, "aspect_ratio": "16:9", "format": "webp" }
+    },
+    {
+      "id": "recraft-v4",
+      "name": "Recraft V4",
+      "description": "Specialized in clean graphic design-oriented imagery, logos, and flat illustrations.",
+      "task_types": ["text_to_image"],
+      "status": "active",
+      "pricing": { "currency": "USD", "per_image": 0.05, "per_edit": null },
+      "quality_tier": "standard",
+      "speed_tier": "balanced",
+      "recommended_use_cases": [
+        "flat_illustrations",
+        "logos_and_icons",
+        "ui_ux_assets",
+        "graphic_design"
+      ],
+      "avoid_use_cases": [
+        "photorealism",
+        "cinematic_scenes"
+      ],
+      "recommended_api_params": { "cfg_scale": 5.0, "steps": 20, "aspect_ratio": "1:1", "format": "webp" }
+    },
+    {
+      "id": "flux-2-max",
+      "name": "Flux 2 Max",
+      "description": "The most powerful version of the Flux series, delivering maximum detail and high resolution.",
+      "task_types": ["text_to_image"],
+      "status": "active",
+      "pricing": { "currency": "USD", "per_image": 0.09, "per_edit": null },
+      "quality_tier": "pro",
+      "speed_tier": "slow",
+      "recommended_use_cases": [
+        "high_fidelity_photorealism",
+        "complex_scene_composition",
+        "state_of_the_art_visuals"
+      ],
+      "avoid_use_cases": [
+        "quick_drafts",
+        "simple_flat_icons",
+        "budget_constrained_tasks"
+      ],
+      "recommended_api_params": { "cfg_scale": 1.0, "steps": 30, "aspect_ratio": "16:9", "format": "webp" }
+    },
+    {
+      "id": "nano-banana-pro",
+      "name": "Nano Banana Pro",
+      "description": "High-performance model optimized for ultra-high-resolution assets up to 4K.",
+      "task_types": ["text_to_image"],
+      "status": "active",
+      "pricing": { "currency": "USD", "per_image": 0.18, "per_edit": null },
+      "quality_tier": "premium",
+      "speed_tier": "slow",
+      "recommended_use_cases": [
+        "4k_resolution_assets",
+        "cinematic_ultra_high_res",
+        "large_format_printing"
+      ],
+      "avoid_use_cases": [
+        "standard_web_resolution",
+        "budget_constrained_tasks",
+        "fast_iterations"
+      ],
+      "recommended_api_params": { "cfg_scale": 5.0, "steps": 30, "aspect_ratio": "16:9", "format": "webp" }
+    },
+    {
+      "id": "recraft-v4-pro",
+      "name": "Recraft V4 Pro",
+      "description": "Premium design model with advanced vector-like clarity and layout control.",
+      "task_types": ["text_to_image"],
+      "status": "active",
+      "pricing": { "currency": "USD", "per_image": 0.29, "per_edit": null },
+      "quality_tier": "premium",
+      "speed_tier": "slow",
+      "recommended_use_cases": [
+        "premium_typography",
+        "complex_vector_like_clarity",
+        "professional_branding",
+        "text_heavy_designs"
+      ],
+      "avoid_use_cases": [
+        "photorealistic_portraits",
+        "general_purpose_generation",
+        "budget_constrained_tasks"
+      ],
+      "recommended_api_params": { "cfg_scale": 5.0, "steps": 25, "aspect_ratio": "16:9", "format": "webp" }
+    },
+    {
+      "id": "lustify-v7",
+      "name": "Lustify v7",
+      "description": "Advanced uncensored generation with superior anatomy and style consistency.",
+      "task_types": ["text_to_image"],
+      "status": "active",
+      "pricing": { "currency": "USD", "per_image": 0.01, "per_edit": null },
+      "quality_tier": "entry",
+      "speed_tier": "balanced",
+      "recommended_use_cases": [
+        "uncensored_generation",
+        "precise_human_anatomy",
+        "photorealistic_human_figures"
+      ],
+      "avoid_use_cases": [
+        "safe_for_work_general_tasks",
+        "logos",
+        "inanimate_objects_and_landscapes"
+      ],
+      "recommended_api_params": { "cfg_scale": 5.0, "steps": 25, "aspect_ratio": "9:16", "format": "webp" }
+    },
+    {
+      "id": "anime-wai",
+      "name": "Anime (WAI)",
+      "description": "Specialized in high-quality anime, manga, and illustrative styles.",
+      "task_types": ["text_to_image"],
+      "status": "active",
+      "pricing": { "currency": "USD", "per_image": 0.01, "per_edit": null },
+      "quality_tier": "entry",
+      "speed_tier": "fast",
+      "recommended_use_cases": [
+        "anime_style",
+        "manga_illustrations",
+        "cel_shaded_art",
+        "waifu_generation"
+      ],
+      "avoid_use_cases": [
+        "photorealism",
+        "3d_renders",
+        "corporate_design"
+      ],
+      "recommended_api_params": { "cfg_scale": 6.0, "steps": 25, "aspect_ratio": "16:9", "format": "webp" }
+    },
+    {
+      "id": "qwen-image-2-edit",
+      "name": "Qwen Image 2 (Edit)",
+      "description": "Advanced inpainting using the Qwen 2 architecture for high-quality modification.",
+      "task_types": ["image_edit"],
+      "status": "active",
+      "pricing": { "currency": "USD", "per_image": null, "per_edit": 0.05 },
+      "quality_tier": "standard",
+      "speed_tier": "balanced",
+      "recommended_use_cases": [
+        "standard_inpainting",
+        "simple_object_replacement",
+        "cost_effective_edits"
+      ],
+      "avoid_use_cases": [
+        "complex_full_scene_modifications",
+        "text_to_image_from_scratch"
+      ],
+      "recommended_api_params": { "cfg_scale": 5.0, "steps": 25, "aspect_ratio": "1:1", "format": "webp" }
+    },
+    {
+      "id": "flux-2-max-edit",
+      "name": "Flux 2 Max (Edit)",
+      "description": "Powerful editing tool using the Flux Max engine for object insertion.",
+      "task_types": ["image_edit"],
+      "status": "active",
+      "pricing": { "currency": "USD", "per_image": null, "per_edit": 0.09 },
+      "quality_tier": "pro",
+      "speed_tier": "slow",
+      "recommended_use_cases": [
+        "complex_inpainting",
+        "heavy_context_modifications",
+        "high_resolution_editing",
+        "seamless_object_insertion"
+      ],
+      "avoid_use_cases": [
+        "simple_blemish_removal",
+        "budget_constrained_edits",
+        "text_to_image_from_scratch"
+      ],
+      "recommended_api_params": { "cfg_scale": 1.0, "steps": 30, "aspect_ratio": "1:1", "format": "webp" }
+    },
+    {
+      "id": "background-remover",
+      "name": "Background Remover",
+      "description": "Utility model designed to accurately isolate subjects and remove backgrounds.",
+      "task_types": ["background_removal"],
+      "status": "active",
+      "pricing": { "currency": "USD", "per_image": 0.03, "per_edit": null },
+      "quality_tier": "standard",
+      "speed_tier": "balanced",
+      "recommended_use_cases": [
+        "remove_background",
+        "isolate_subject_transparent_png",
+        "subject_extraction"
+      ],
+      "avoid_use_cases": [
+        "generative_tasks",
+        "inpainting",
+        "upscaling"
+      ],
+      "recommended_api_params": { "cfg_scale": 1.0, "steps": 8, "aspect_ratio": "1:1", "format": "webp" }
+    },
+    {
+      "id": "upscaler",
+      "name": "Upscaler",
+      "description": "Increases image resolution while maintaining fine details and reducing artifacts.",
+      "task_types": ["upscaling"],
+      "status": "active",
+      "pricing": { "currency": "USD", "per_image": 0.02, "per_edit": null },
+      "quality_tier": "standard",
+      "speed_tier": "balanced",
+      "recommended_use_cases": [
+        "increase_resolution",
+        "enhance_details",
+        "fix_low_res_artifacts"
+      ],
+      "avoid_use_cases": [
+        "generative_tasks",
+        "content_modification",
+        "background_removal"
+      ],
+      "recommended_api_params": { "cfg_scale": 1.0, "steps": 8, "aspect_ratio": "1:1", "format": "webp" }
+    }
+  ]
+}

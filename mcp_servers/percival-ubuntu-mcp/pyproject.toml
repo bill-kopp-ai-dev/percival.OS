@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.26.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "percival-ubuntu-mcp"
+version = "1.1.0"
+description = "Security-first Percival Ubuntu MCP server"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "mcp[cli]>=1.12.0",
+]
+
+[project.scripts]
+percival-ubuntu-mcp = "percival_ubuntu_mcp.__main__:run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/percival_ubuntu_mcp"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.24.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
