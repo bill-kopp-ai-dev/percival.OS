@@ -1,6 +1,6 @@
 #!/bin/bash
-# entrypoint.sh — Nanobot OS container startup
-# Runs before supervisord to prepare volumes and export env vars.
+# entrypoint.sh — percival.OS 0.2.0 container startup
+# nanobot 0.2.0 includes native WebUI (no separate webui module needed)
 set -e
 
 # ── Resolve paths from env vars (with CasaOS defaults) ───────────────────────
@@ -10,8 +10,7 @@ WORKSPACE_DIR="${WORKSPACE_DIR:-/DATA/AppData/nanobot/workspace}"
 # ── Export vars consumed by supervisord (via %(ENV_VAR)s syntax) ─────────────
 export NANOBOT_CONFIG="${NANOBOT_DIR}/config.json"
 export WORKSPACE_DIR="${WORKSPACE_DIR}"
-export WEBUI_PORT="${WEBUI_PORT:-18780}"
-export WEBUI_HOST="${WEBUI_HOST:-0.0.0.0}"
+export TZ="${TZ:-UTC}"
 
 # ── Create directory structure if volumes are freshly mounted ─────────────────
 echo "[entrypoint] Ensuring directory structure under ${NANOBOT_DIR}..."
@@ -35,26 +34,20 @@ mkdir -p \
 
 echo "[entrypoint] NANOBOT_CONFIG = ${NANOBOT_CONFIG}"
 echo "[entrypoint] WORKSPACE_DIR  = ${WORKSPACE_DIR}"
-echo "[entrypoint] WEBUI_PORT     = ${WEBUI_PORT}"
 
-# ── Automação de Mineração (Mempalace) ────────────────────────────────────────
+# ── Mempalace Mining Automation (first-run initialization) ────────────────────
 INIT_FLAG="${NANOBOT_DIR}/.mempalace_initialized"
 
 if [ ! -f "$INIT_FLAG" ]; then
-    echo "[Percival OS] Primeira execução detectada. Iniciando mineração do Mempalace..."
-    
-    # 1. Indexação de Memórias de Conversa
-    echo "Indexando memórias de conversas..."
-    mempalace mine "${WORKSPACE_DIR}/memory" --mode convos || true
-    
-    # 2. Indexação de Documentos Gerais
-    echo "Indexando documentos de usuário..."
-    mempalace mine "/DATA/Documentos" || true
-    
+    echo "[percival.OS 0.2.0] First run detected. Starting Mempalace mining..."
+    echo "Indexing conversation memories..."
+    mempalace mine "${WORKSPACE_DIR}/memory" --mode convos 2>/dev/null || true
+    echo "Indexing user documents..."
+    mempalace mine "/DATA/Documentos" 2>/dev/null || true
     touch "$INIT_FLAG"
-    echo "[Percival OS] Mineração concluída e registrada."
+    echo "[percival.OS 0.2.0] Mempalace mining completed and recorded."
 else
-    echo "[Percival OS] Inicialização padrão. Dados do Mempalace já indexados."
+    echo "[percival.OS 0.2.0] Standard initialization. Mempalace data already indexed."
 fi
 
 # ── Hand off to supervisord (or any CMD override) ─────────────────────────────

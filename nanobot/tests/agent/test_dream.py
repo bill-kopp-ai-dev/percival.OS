@@ -1,9 +1,10 @@
 """Tests for the Dream class — two-phase memory consolidation via AgentRunner."""
 
 import json
-from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
+
+from unittest.mock import AsyncMock, MagicMock, patch
 
 from nanobot.agent.memory import Dream, MemoryStore
 from nanobot.agent.runner import AgentRunResult

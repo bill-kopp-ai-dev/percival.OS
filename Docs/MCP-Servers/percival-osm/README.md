@@ -1,6 +1,6 @@
 # percival-osm
 
-> A [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that connects AI assistants to [OpenStreetMap](https://www.openstreetmap.org/), enabling real-time geospatial queries, point-of-interest discovery, and navigation — developed as a component of [percival.OS](https://github.com/bill-kopp-ai-dev/percival.OS).
+> A [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that connects AI assistants to [OpenStreetMap](https://www.openstreetmap.org/), enabling real-time geospatial queries, point-of-interest discovery, and navigation — developed as a component of [percival.OS](https://github.com/bill-kopp-ai-dev/percival.OS_Dev).
 
 ---
 

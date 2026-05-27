@@ -183,7 +183,7 @@ async def research_resource(topic: str) -> str:
 # Tools
 # ──────────────────────────────────────────────
 
-@mcp.tool()
+@mcp.tool("research_deep")
 async def deep_research(query: str, include_context: bool = False) -> str:
     """
     Performs deep multi-source web research on a query and returns a summary with sources.
@@ -281,7 +281,7 @@ async def deep_research(query: str, include_context: bool = False) -> str:
         return handle_exception(e, "Deep research")
 
 
-@mcp.tool()
+@mcp.tool("research_quick_search")
 async def quick_search(query: str) -> str:
     """
     Fast web search that returns raw result snippets without deep synthesis.
@@ -343,7 +343,7 @@ async def quick_search(query: str) -> str:
         return handle_exception(e, "Quick search")
 
 
-@mcp.tool()
+@mcp.tool("research_write_report")
 async def write_report(research_id: str, custom_prompt: str | None = None) -> str:
     """
     Generates a structured Markdown report from an existing research session.
@@ -407,7 +407,7 @@ async def write_report(research_id: str, custom_prompt: str | None = None) -> st
         return handle_exception(e, "Report generation")
 
 
-@mcp.tool()
+@mcp.tool("research_get_sources")
 async def get_research_sources(research_id: str) -> str:
     """
     Returns detailed metadata for all sources consulted during a research session.
@@ -451,7 +451,7 @@ async def get_research_sources(research_id: str) -> str:
     return "\n".join(lines)
 
 
-@mcp.tool()
+@mcp.tool("research_get_context")
 async def get_research_context(research_id: str) -> str:
     """
     Returns the raw synthesized context text from an existing research session.
@@ -574,11 +574,8 @@ def run_server() -> None:
         logger.error("OPENAI_API_KEY not found. Set it in your .env file.")
         return
 
-    # Auto-detect Docker environment
+    # Use environment variable, fallback to stdio
     transport = os.getenv("MCP_TRANSPORT", "stdio").lower()
-    if os.path.exists("/.dockerenv") or os.getenv("DOCKER_CONTAINER"):
-        transport = "sse"
-        logger.info("Docker environment detected — switching to SSE transport.")
 
     logger.info(f"Starting GPT Researcher MCP Server with transport: {transport}")
 

@@ -1,6 +1,6 @@
 # 🎨 Percival — Image MCP Server
 
-**Percival** is a provider-agnostic [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for AI image generation and analysis. It was designed for native compatibility with any OpenAI-compatible provider — including **Venice.ai**, **OpenAI**, and others — and integrates seamlessly with the [nanobot](https://github.com/HKUDS/nanobot) autonomous agent ecosystem as part of [percival.OS](https://github.com/bill-kopp-ai-dev/percival.OS).
+**Percival** is a provider-agnostic [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for AI image generation and analysis. It was designed for native compatibility with any OpenAI-compatible provider — including **Venice.ai**, **OpenAI**, and others — and integrates seamlessly with the [nanobot](https://github.com/HKUDS/nanobot) autonomous agent ecosystem as part of [percival.OS](https://github.com/bill-kopp-ai-dev/percival.OS_Dev).
 
 ---
 

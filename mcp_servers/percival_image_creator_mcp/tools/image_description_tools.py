@@ -168,7 +168,7 @@ async def _analyze_image_with_cache(
         return None, {"error": f"Analysis failed: {exc}", "code": "vision_request_failed"}
 
 
-@mcp.tool()
+@mcp.tool("image_describe")
 async def describe_image(
     working_dir: str,
     image_path: str,
@@ -212,7 +212,7 @@ async def describe_image(
         return _error_response(error=f"Error analyzing image: {exc}", code="describe_image_failed", request_id=request_id)
 
 
-@mcp.tool()
+@mcp.tool("image_analyze")
 async def analyze_image_content(
     working_dir: str,
     image_path: str,
@@ -261,7 +261,7 @@ async def analyze_image_content(
         return _error_response(error=f"Error analyzing image: {exc}", code="analyze_image_content_failed", request_id=request_id)
 
 
-@mcp.tool()
+@mcp.tool("image_compare")
 async def compare_images(
     working_dir: str,
     image1_path: str,
@@ -301,7 +301,7 @@ async def compare_images(
         return _error_response(error=f"Error comparing images: {exc}", code="compare_images_failed", request_id=request_id)
 
 
-@mcp.tool()
+@mcp.tool("image_get_cache_info")
 async def get_cache_info() -> str:
     """Return image-analysis cache statistics."""
     request_id = _new_request_id()
@@ -312,7 +312,7 @@ async def get_cache_info() -> str:
         return _error_response(error=str(exc), code="get_cache_info_failed", request_id=request_id)
 
 
-@mcp.tool()
+@mcp.tool("image_clear_cache")
 async def clear_image_cache() -> str:
     """Clear all cached image-analysis results."""
     request_id = _new_request_id()

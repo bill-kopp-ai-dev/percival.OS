@@ -7,6 +7,7 @@ import pytest
 from nanobot.providers.azure_openai_provider import AzureOpenAIProvider
 from nanobot.providers.base import LLMResponse
 
+
 # ---------------------------------------------------------------------------
 # Init & validation
 # ---------------------------------------------------------------------------

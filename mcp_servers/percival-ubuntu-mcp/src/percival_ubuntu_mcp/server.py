@@ -1342,7 +1342,7 @@ def create_percival_ubuntu_mcp(security_policy: SecurityPolicy) -> Any:
             },
         }
 
-    @mcp.tool("execute_command")
+    @mcp.tool("ubuntu_execute_command")
     async def execute_command(
         command: str,
         working_dir: str = None,
@@ -1375,13 +1375,13 @@ def create_percival_ubuntu_mcp(security_policy: SecurityPolicy) -> Any:
             safe_result = sanitize_untrusted_payload(result)
             payload = safe_result if resolve_detailed(detailed) else summarize_command_result(safe_result)
             payload = attach_untrusted_notice(payload, source="execute_command")
-            record_tool_metric("execute_command", started, True)
+            record_tool_metric("ubuntu_execute_command", started, True)
             return format_success(payload)
         except Exception as e:
-            record_tool_metric("execute_command", started, False, type(e).__name__)
+            record_tool_metric("ubuntu_execute_command", started, False, type(e).__name__)
             return format_error(e)
 
-    @mcp.tool("list_directory")
+    @mcp.tool("ubuntu_list_directory")
     async def list_directory(path: str, detailed: Optional[bool] = None) -> str:
         """List directory entries for a policy-allowed path.
 
@@ -1410,14 +1410,14 @@ def create_percival_ubuntu_mcp(security_policy: SecurityPolicy) -> Any:
                         payload.append(item)
             else:
                 payload = summarize_directory_items(path, safe_items)
-                payload = attach_untrusted_notice(payload, source="list_directory")
-            record_tool_metric("list_directory", started, True)
+                payload = attach_untrusted_notice(payload, source="ubuntu_list_directory")
+            record_tool_metric("ubuntu_list_directory", started, True)
             return format_success(payload)
         except Exception as e:
-            record_tool_metric("list_directory", started, False, type(e).__name__)
+            record_tool_metric("ubuntu_list_directory", started, False, type(e).__name__)
             return format_error(e)
 
-    @mcp.tool("read_file")
+    @mcp.tool("ubuntu_read_file")
     async def read_file(file_path: str, detailed: Optional[bool] = None) -> str:
         """Read a policy-allowed file and return untrusted-content envelope.
 
@@ -1437,7 +1437,7 @@ def create_percival_ubuntu_mcp(security_policy: SecurityPolicy) -> Any:
         started = time.perf_counter()
         try:
             content = controller.read_file(file_path)
-            record_tool_metric("read_file", started, True)
+            record_tool_metric("ubuntu_read_file", started, True)
             return format_success(
                 build_untrusted_file_payload(
                     file_path=file_path,
@@ -1446,10 +1446,10 @@ def create_percival_ubuntu_mcp(security_policy: SecurityPolicy) -> Any:
                 )
             )
         except Exception as e:
-            record_tool_metric("read_file", started, False, type(e).__name__)
+            record_tool_metric("ubuntu_read_file", started, False, type(e).__name__)
             return format_error(e)
 
-    @mcp.tool("write_file")
+    @mcp.tool("ubuntu_write_file")
     async def write_file(file_path: str, content: str, create_dirs: bool = False) -> str:
         """Write text content to a policy-allowed file path.
 
@@ -1469,13 +1469,13 @@ def create_percival_ubuntu_mcp(security_policy: SecurityPolicy) -> Any:
         started = time.perf_counter()
         try:
             success = controller.write_file(file_path, content, create_dirs)
-            record_tool_metric("write_file", started, True)
+            record_tool_metric("ubuntu_write_file", started, True)
             return format_success({"success": success, "path": file_path})
         except Exception as e:
-            record_tool_metric("write_file", started, False, type(e).__name__)
+            record_tool_metric("ubuntu_write_file", started, False, type(e).__name__)
             return format_error(e)
 
-    @mcp.tool("get_system_info")
+    @mcp.tool("ubuntu_get_system_info")
     async def get_system_info(detailed: Optional[bool] = None) -> str:
         """Return host/system telemetry without running external commands.
 
@@ -1492,13 +1492,13 @@ def create_percival_ubuntu_mcp(security_policy: SecurityPolicy) -> Any:
         try:
             info = controller.get_system_info()
             payload = info if resolve_detailed(detailed) else summarize_system_info(info)
-            record_tool_metric("get_system_info", started, True)
+            record_tool_metric("ubuntu_get_system_info", started, True)
             return format_success(payload)
         except Exception as e:
-            record_tool_metric("get_system_info", started, False, type(e).__name__)
+            record_tool_metric("ubuntu_get_system_info", started, False, type(e).__name__)
             return format_error(e)
 
-    @mcp.tool("install_package")
+    @mcp.tool("ubuntu_install_package")
     async def install_package(package_name: str, detailed: Optional[bool] = None) -> str:
         """Check installed-package status using `apt list --installed`.
 
@@ -1528,14 +1528,14 @@ def create_percival_ubuntu_mcp(security_policy: SecurityPolicy) -> Any:
                 if resolve_detailed(detailed)
                 else summarize_package_result("install_package", package_name, safe_result)
             )
-            payload = attach_untrusted_notice(payload, source="install_package")
-            record_tool_metric("install_package", started, True)
+            payload = attach_untrusted_notice(payload, source="ubuntu_install_package")
+            record_tool_metric("ubuntu_install_package", started, True)
             return format_success(payload)
         except Exception as e:
-            record_tool_metric("install_package", started, False, type(e).__name__)
+            record_tool_metric("ubuntu_install_package", started, False, type(e).__name__)
             return format_error(e)
 
-    @mcp.tool("search_packages")
+    @mcp.tool("ubuntu_search_packages")
     async def search_packages(query: str, detailed: Optional[bool] = None) -> str:
         """Search APT package index using validated query token.
 
@@ -1560,14 +1560,14 @@ def create_percival_ubuntu_mcp(security_policy: SecurityPolicy) -> Any:
                 if resolve_detailed(detailed)
                 else summarize_package_result("search_packages", query, safe_result)
             )
-            payload = attach_untrusted_notice(payload, source="search_packages")
-            record_tool_metric("search_packages", started, True)
+            payload = attach_untrusted_notice(payload, source="ubuntu_search_packages")
+            record_tool_metric("ubuntu_search_packages", started, True)
             return format_success(payload)
         except Exception as e:
-            record_tool_metric("search_packages", started, False, type(e).__name__)
+            record_tool_metric("ubuntu_search_packages", started, False, type(e).__name__)
             return format_error(e)
 
-    @mcp.tool("get_server_status")
+    @mcp.tool("ubuntu_get_server_status")
     async def get_server_status(detailed: Optional[bool] = None) -> str:
         """Return server health, effective policy snapshot, and tool metrics.
 
@@ -1593,10 +1593,10 @@ def create_percival_ubuntu_mcp(security_policy: SecurityPolicy) -> Any:
                 "policy": build_policy_snapshot(detailed_mode),
                 "metrics": build_metrics_snapshot(include_detailed_tool_stats=detailed_mode),
             }
-            record_tool_metric("get_server_status", started, True)
+            record_tool_metric("ubuntu_get_server_status", started, True)
             return format_success(payload)
         except Exception as e:
-            record_tool_metric("get_server_status", started, False, type(e).__name__)
+            record_tool_metric("ubuntu_get_server_status", started, False, type(e).__name__)
             return format_error(e)
 
     return mcp

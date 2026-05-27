@@ -52,20 +52,20 @@ async def run_mcp_client():
             
             # Test system info
             print("\n🖥️  Testing system info...")
-            result = await session.call_tool("get_system_info", {})
+            result = await session.call_tool("ubuntu_get_system_info", {"detailed": True})
             system_info = _extract_payload(result.content[0].text)
             print(f"OS: {system_info['os_info'].get('PRETTY_NAME', 'Unknown')}")
             print(f"User: {system_info['current_user']}")
             
             # Test directory listing
             print("\n📁 Testing directory listing...")
-            result = await session.call_tool("list_directory", {"path": "/tmp"})
+            result = await session.call_tool("ubuntu_list_directory", {"path": "/tmp"})
             items = _extract_payload(result.content[0].text)
             print(f"Found {len(items)} items in /tmp")
             
             # Test command execution
             print("\n⚡ Testing command execution...")
-            result = await session.call_tool("execute_command", {
+            result = await session.call_tool("ubuntu_execute_command", {
                 "command": "echo 'Hello from MCP client!'"
             })
             cmd_result = _extract_payload(result.content[0].text)
@@ -74,13 +74,13 @@ async def run_mcp_client():
             # Test file operations
             print("\n📝 Testing file operations...")
             test_content = "This is a test from the MCP client"
-            result = await session.call_tool("write_file", {
+            result = await session.call_tool("ubuntu_write_file", {
                 "file_path": "/tmp/mcp_client_test.txt",
                 "content": test_content
             })
             _extract_payload(result.content[0].text)
             
-            result = await session.call_tool("read_file", {
+            result = await session.call_tool("ubuntu_read_file", {
                 "file_path": "/tmp/mcp_client_test.txt"
             })
             read_content = _extract_payload(result.content[0].text)["content"]
@@ -88,7 +88,7 @@ async def run_mcp_client():
             
             # Test package search
             print("\n🔍 Testing package search...")
-            result = await session.call_tool("search_packages", {"query": "curl"})
+            result = await session.call_tool("ubuntu_search_packages", {"query": "curl"})
             search_output = _extract_payload(result.content[0].text)["stdout"]
             lines = search_output.split('\n')[:5]  # First 5 lines
             print("Package search results:")
