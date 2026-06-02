@@ -22,6 +22,7 @@ mkdir -p \
     "${WORKSPACE_DIR}" \
     "${WORKSPACE_DIR}/cron" \
     "/DATA/AppData/.mempalace" \
+    "/DATA/AppData/.mempalace/palace" \
     "/DATA/Documentos/Notas" \
     "/DATA/Documentos/Livros" \
     "/DATA/Documentos/Arquivos" \
@@ -31,6 +32,8 @@ mkdir -p \
     "/DATA/Media/Rádio" \
     "/DATA/Media/Vídeos" \
     "/DATA/Media/cache_nanobot"
+
+chmod -R 777 /DATA/AppData/.mempalace 2>/dev/null || true
 
 echo "[entrypoint] NANOBOT_CONFIG = ${NANOBOT_CONFIG}"
 echo "[entrypoint] WORKSPACE_DIR  = ${WORKSPACE_DIR}"
