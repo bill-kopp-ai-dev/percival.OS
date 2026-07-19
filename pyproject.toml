@@ -52,42 +52,21 @@ dependencies = [
     "boto3>=1.43.0",
     "langchain-mcp-adapters",
 
-    # mcp_servers adicionais
+    # mcp_servers adicionais (PyPI puros; os locais ficam em [tool.uv.sources])
     "cryptography>=45.0.0",
     "defusedxml>=0.7.1",
-    "fastmcp>=3.2.0",
-    "google-auth-oauthlib>=1.2.2",
-    "gpt-researcher>=0.14.0",
-    "internetarchive>=5.8.0",
     "openrouteservice>=2.3.3",
-    "py-key-value-aio>=0.3.0",
     "psutil>=5.9.0",
     "python-dateutil>=2.8.2",
     "python-dotenv>=1.1.1",
-    "sseclient-py>=1.7.0",
     "starlette>=0.45.0",
     "pytz>=2026.1.post1",
     "tzdata>=2025.2",
-    "pillow>=10.0.0",
     "requests>=2.31.0",
-    "numpy>=1.24.0",
-    "opencv-python-headless>=4.8.0",
     "pygments>=2.19.0",
-    "percival-deep-research",
-    "percival-weather-mcp",
-    "mempalace",
-    "percival-imap-mcp",
-    "percival-agentmail-mcp",
-    "percival-khan-calendar",
-    "percival-notes-mcp",
-    "percival-opencv-mcp",
+
+    # MCP local (path resolvido em [tool.uv.sources] abaixo)
     "percival-osm",
-    "percival-ubuntu-mcp",
-    "percival-image-creator-mcp",
-    "percival-vision-mcp",
-    "icalendar",
-    "chromadb>=1.5.4,<2",
-    "markdown-it-py>=3.0.0",
 ]
 
 [project.optional-dependencies]
@@ -119,19 +98,10 @@ dev = [
 nanobot = "nanobot.cli.commands:app"
 
 [tool.uv.sources]
-internetarchive = { path = "mcp_servers/percival-internetarchive-mcp/internetarchive", editable = true }
-"percival-deep-research" = { path = "mcp_servers/percival-deep-research", editable = true }
-"percival-weather-mcp" = { path = "mcp_servers/percival-weather-mcp", editable = true }
-"mempalace" = { path = "mcp_servers/mempalace", editable = true }
-"percival-imap-mcp" = { path = "mcp_servers/percival-imap-mcp", editable = true }
-"percival-agentmail-mcp" = { path = "mcp_servers/percival-agentmail-mcp", editable = true }
-"percival-khan-calendar" = { path = "mcp_servers/percival-khan-calendar", editable = true }
-"percival-notes-mcp" = { path = "mcp_servers/percival-notes-mcp", editable = true }
-"percival-opencv-mcp" = { path = "mcp_servers/merlin_cv_mcp", editable = true }
+# MCPs LOCAIS (path relativo à raiz do projeto). Adicionar/remover junto
+# com o diretório real em mcp_servers/ — paths inexistentes quebram o
+# `uv sync` do build com "Path ... does not exist".
 "percival-osm" = { path = "mcp_servers/percival-osm", editable = true }
-"percival-ubuntu-mcp" = { path = "mcp_servers/percival-ubuntu-mcp", editable = true }
-"percival-image-creator-mcp" = { path = "mcp_servers/percival_image_creator_mcp", editable = true }
-"percival-vision-mcp" = { path = "mcp_servers/percival_vision_mcp", editable = true }
 
 [tool.hatch.build.targets.wheel]
 packages = [

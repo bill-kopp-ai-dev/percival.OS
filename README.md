@@ -9,6 +9,19 @@
 
 ---
 
+> [!WARNING]
+> 🚧 **This project is undergoing a complete refactor toward version 1.0.**
+>
+> Expect breaking changes: MCP server layouts, `pyproject.toml` workspace
+> structure, dependency names, and runtime paths (`mempalace` is being
+> deprecated in favor of `percival-collective-memory`). The current code
+> is **unstable** — do not pin to a tag for production. Track `main`
+> only if you need the latest changes, and expect `uv lock` / lockfile
+> shifts between commits. Do not reference this project from private or
+> non-public forks until 1.0 lands.
+
+---
+
 ## 🎯 Overview
 
 **percival.OS** is a secure, self-hosted **Agentic Operating System (AOS)** built on [Nanobot](https://github.com/HKUDS/nanobot) 0.2.0. This version features a **native integrated WebUI** — no separate `nanobot-webui` module required.

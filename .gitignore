@@ -32,10 +32,17 @@ credentials.json
 token.json
 *.pem
 *.key
+*.p12
+*.pfx
+service-account*.json
+gha-creds-*.json
+secrets/
+.private-keys/
 
 # Databases
 *.db
 *.sqlite3
+*.sqlite3-journal
 
 # Node / Build
 node_modules/
@@ -52,14 +59,70 @@ build/
 *.pt
 *.tar
 *.tar.gz
+*.tar.zst
+*.tgz
+*.whl
+*.zip
 
 # Videos and large media
 *.mp4
 *.avi
 *.mov
+*.mp3
+*.wav
 
-# Large model artifact (exceeds GitHub 100MB limit)
+# Local build artifacts (não confundir com `build/` genérico acima)
+dist/
+
+# ─────────────────────────────────────────────────────────────────────────────
+# REGRAS ESPECÍFICAS DO PERCIVAL.OS
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Venv efêmero que ferramentas de smoke podem criar (`uv venv .venv-test`).
+.venv-test/
+
+# Local doc-clone que scripts `gh repo clone` costumam produzir.
+.clone-cache/
+
+# Binário Lua/bun do CI baixado por test runners locais.
+.bun-cache/
+
+# mcp_servers deprecados: como o fork está reescrevendo os MCPs, evita que
+# diretórios que existem no upstream mas não estão no working tree reapareçam
+# em `git status` como `D` barulhentos; eles ficam fora do repo público.
+# (Defesa em profundidade — esses diretórios nem existem no disco do nosso fork.)
+mcp_servers/mempalace/
+mcp_servers/merlin_cv_mcp/
+mcp_servers/percival-agentmail-mcp/
+mcp_servers/percival-deep-research/
+mcp_servers/percival_image_creator_mcp/
+mcp_servers/percival-imap-mcp/
+mcp_servers/percival-internetarchive-mcp/
+mcp_servers/percival-khan-calendar/
+mcp_servers/percival-notes-mcp/
+mcp_servers/percival-ubuntu-mcp/
+mcp_servers/percival_vision_mcp/
+mcp_servers/percival-weather-mcp/
+mcp_servers/google_workspace_mcp/
+
+# Binários de modelos grandes (já tinha o yolov3.weights; generaliza para
+# outros modelos de CV/embedding que MCPs podem baixar).
+*.safetensors
+*.gguf
+*.onnx
+*.pb
+
+# Large model artifact (exceeds GitHub 100MB limit) — regra original mantida
 /mcp_servers/merlin_cv_mcp/models/yolov3.weights
 
-# Downloaded media/artifacts from internetarchive MCP
+# Downloaded media/artifacts from internetarchive MCP — regra original
 /mcp_servers/percival-internetarchive-mcp/downloads/
+
+# Outputs de testes (alguns MCPs podem gravar aqui)
+/test-results/
+.coverage
+.nyc_output/
+
+# Backup local antes de operação destrutiva (padrão da convenção upstream)
+/*.bak
+/*.orig

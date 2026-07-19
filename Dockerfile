@@ -45,8 +45,11 @@ WORKDIR /app
 RUN uv sync --frozen --no-dev --no-cache
 
 # ── Make nanobot CLI available system-wide ────────────────────────────────────
-RUN ln -sf /app/.venv/bin/nanobot /usr/local/bin/nanobot && \
-    ln -sf /app/.venv/bin/mempalace /usr/local/bin/mempalace
+# Apenas `nanobot` é exposto via /usr/local/bin. O antigo `mempalace` foi
+# DEPRECADO em favor de `percival-collective-memory` — o symlink
+# correspondente será adicionado quando o pacote for refatorado em
+# mcp_servers/percival-collective-memory/.
+RUN ln -sf /app/.venv/bin/nanobot /usr/local/bin/nanobot
 
 # ── Runtime directories ───────────────────────────────────────────────────────
 RUN mkdir -p /var/log/supervisor /DATA /root/.nanobot

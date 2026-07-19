@@ -1,3 +1,0 @@
-# Legacy fallback for environments that cannot use uv/pyproject.
-# Preferred workflow: `uv sync --dev`
-mcp[cli]>=1.12.0
